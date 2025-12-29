@@ -23,7 +23,7 @@ try:
     
     # Instantiate and DI-inject necessary dependencies and search engine data into services
     algorithm_service = AlgorithmService()
-    search_engine_service = SearchEngineService()
+    search_engine_service = SearchEngineService(file_reader.pages, file_reader.word_to_id)
     
     # Instantiate controllers
     search_engine_controller = SearchEngineController(search_engine_service)

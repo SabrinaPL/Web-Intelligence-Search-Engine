@@ -29,10 +29,10 @@ class FileReader:
             for word_file in words_dir.iterdir():
                 if not word_file.is_file():
                     continue
-
+                
                 link_file = links_dir / word_file.name
 
-                page = Page(url=word_file.stem)
+                page = Page(url=f'https://en.wikipedia.org/wiki/{word_file.stem}')
 
                 # Read words
                 with open(word_file, encoding="utf-8") as wf:
