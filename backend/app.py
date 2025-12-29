@@ -6,14 +6,21 @@ from src.routes.api.v1.search_engine_router import create_search_engine_blueprin
 from src.services.search_engine_service import SearchEngineService
 from src.services.algorithm_service import AlgorithmService
 from src.controllers.search_engine_controller import SearchEngineController
-# from src.util.file_reader import read_file
+from src.util.file_reader import FileReader
 
 app = Flask(__name__)
 configure_cors(app)
  
 try:
     # TODO: load and index search engine data at startup
-
+    file_reader = FileReader()
+    file_reader.read_files('src/data/Links/Games', 'src/data/Links/Programming', 'src/data/Words/Games', 'src/data/Words/Programming')
+    
+    # Print for testing
+    print("Pages:", len(file_reader.pages))
+    print("Words:", len(file_reader.word_to_id))
+    print("First page:", file_reader.pages[0].url)
+    
     # Instantiate and DI-inject necessary dependencies and search engine data into services
     algorithm_service = AlgorithmService()
     search_engine_service = SearchEngineService()
@@ -25,7 +32,7 @@ try:
     app.register_blueprint(main_blueprint)     
     app.register_blueprint(health_blueprint, url_prefix="/api/v1")
     
-    # Create and register remaining blueprints
+    # Create and register remaining blueprints 
     search_engine_blueprint = create_search_engine_blueprint(search_engine_controller)
     app.register_blueprint(search_engine_blueprint, url_prefix="/api/v1")
          
