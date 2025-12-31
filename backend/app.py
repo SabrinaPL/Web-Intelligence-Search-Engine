@@ -23,6 +23,9 @@ try:
     
     # Instantiate and DI-inject necessary dependencies and search engine data into services
     algorithm_service = AlgorithmService()
+    # TODO: calculate PageRank for pages
+
+    # Instantiate search engine service with pages and word mapping
     search_engine_service = SearchEngineService(file_reader.pages, file_reader.word_to_id)
     
     # Instantiate controllers

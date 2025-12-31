@@ -1,7 +1,10 @@
+from src.services.algorithm_service import AlgorithmService
+
 class SearchEngineService:
     def __init__(self, pages=None, word_to_id=None):
         self.pages = pages or []
         self.word_to_id = word_to_id or {}
+        self.algorithm_service = AlgorithmService()
         print('Search engine service instantiated')
     
     def get_id_for_word(self, word):
@@ -22,4 +25,35 @@ class SearchEngineService:
         
         if not word_ids:
             return []
+    
+        # Calculate scores for each page
+        num_pages = len(self.pages)
+        frequency_scores = []
+        location_scores = []
+        pagerank_scores = []
+        
+        results = []
+        
+        for page in self.pages:
+            # TODO: Calculate frequency score
+            # TODO:Calculate location score
+            # TODO: Get PageRank score
+            # TODO: Normalize scores
+            # TODO:Generate result list
+            # TODO: Only include results where the word appears at least once?
+            # TODO: Calculate weighted sum of scores
+
+                # Extract page name from URL for display
+                page_name = page.url.split('/')[-1] if '/' in page.url else page.url
+                
+                results.append({
+                    'link': page.url,
+                    'displayName': page_name,
+                    'score': 0,  # TODO: add logic to calculate score 
+                    'content': '',  # TODO: add logic to extract content snippet
+                    'location': 0,  # TODO: add logic to find word locations
+                    'pageRank': page.page_rank  # TODO: add page rank logic
+                })
+        
+        return results
  
