@@ -42,7 +42,32 @@ class AlgorithmService:
         
         # Return the score
         return score
-            
+     
+    # Algorithm based on the pseudocode from the lecture slides
+    # Normalizes scores to a range between 0 and 1        
+    def normalize_scores(self, scores, small_is_better):
+        normalized_scores = []
         
-    # def normalize()
+        # Smaller values will be inverted to higher scores and scaled between 0 and 1
+        if small_is_better:
+            # Find min value in the array
+            min_score = min(scores)
+            
+            # Divide the min value by the score (and avoid division by zero)
+            for score in scores:
+                normalized_scores.append(float(min_score) / max(score, 0.00001))
+        else:
+            # Higher values shall be scaled between 0 and 1
+            # Find max value in the array
+            max_score = max(scores)
+            
+            # To avoid division by zero
+            max_score = max(max_score, 0.00001)
+            
+            # When we have a max value, divide all scores by it
+            for score in scores:
+                normalized_scores.append(float(score) / max_score)
+        
+        return normalized_scores
+    
     # def calculate_pagerank()
