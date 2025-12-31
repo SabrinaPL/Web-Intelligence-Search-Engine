@@ -69,7 +69,7 @@ const handleKeyPress = (event) => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(result, index) in searchResults" :key="index">
+          <tr v-for="(result, index) in searchResults.slice(0, 5)" :key="index">
             <td>
               <a :href="result.link" target="_blank" rel="noopener">{{ result.displayName || result.link }}</a>
             </td>
