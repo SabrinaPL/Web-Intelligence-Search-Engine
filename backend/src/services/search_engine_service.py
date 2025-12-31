@@ -36,10 +36,13 @@ class SearchEngineService:
         
         for page in self.pages:
             # TODO: Calculate frequency score
-            frequency_score = self.algorithm_service.get_frequency_score(page, word_ids)
+            frequency_score = self.algorithm_service.calculate_frequency_score(page, word_ids)
             frequency_scores.append(frequency_score)
               
             # TODO:Calculate location score
+            location_score = self.algorithm_service.calculate_location_score(page, word_ids)
+            location_scores.append(location_score)
+            
             # TODO: Get PageRank score
             # TODO: Normalize scores
             # TODO:Generate result list
@@ -53,13 +56,14 @@ class SearchEngineService:
                 'link': page.url,
                 'displayName': page_name,
                 'score': 0,  # TODO: add logic to calculate score 
-                'content': '',  # TODO: add logic to extract content snippet
+                'content': 0,  # TODO: add content score?
                 'location': 0,  # TODO: add logic to find word locations
                 'pageRank': page.page_rank  # TODO: add page rank logic
             })
         
         # Test print frequency scores
-        print(frequency_scores)
+        # print(frequency_scores)
+        print(location_scores)
         
         return results
  
