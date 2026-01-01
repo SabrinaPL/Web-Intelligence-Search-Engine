@@ -48,11 +48,14 @@ class SearchEngineService:
 
         for i in range(len(self.pages)):
             page = self.pages[i]
+            
+            # Print for debugging
+            print(f"Page: {page.url}, Freq Score: {frequency_scores[i]}, Loc Score: {location_scores[i]}, PageRank: {page.page_rank}")
              
             # Only include results where the word appears at least once
             if frequency_scores[i] > 0:
                 # Calculate sum of weighted scores
-                weighted_score = normalized_frequency[i] + 0.8 * normalized_location[i]
+                weighted_score = 1.0 * normalized_frequency[i] + 0.8 * normalized_location[i] + 0.5 * page.page_rank
                 
                 # Extract page name from URL for display
                 page_name = page.url.split('/')[-1] if '/' in page.url else page.url
@@ -63,7 +66,7 @@ class SearchEngineService:
                     'score': round(weighted_score, 2),
                     'content': round(normalized_frequency[i], 2),
                     'location': round(normalized_location[i], 2),
-                    # 'pageRank': page.page_rank
+                    'pageRank': round(page.page_rank, 2)
                 })
         
         # Sort result list with highest score first

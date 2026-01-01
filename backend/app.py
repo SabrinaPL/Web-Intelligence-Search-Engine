@@ -15,14 +15,11 @@ try:
     file_reader = FileReader()
     file_reader.read_files('src/data/Links/Games', 'src/data/Links/Programming', 'src/data/Words/Games', 'src/data/Words/Programming')
     
-    # Print for testing
-    print("Pages:", len(file_reader.pages))
-    print("Words:", len(file_reader.word_to_id))
-    print("First page:", file_reader.pages[0].url)
-    
     # Instantiate and DI-inject necessary dependencies and search engine data into services
     algorithm_service = AlgorithmService()
-    # TODO: calculate PageRank for pages
+    
+    # Calculate PageRank for all pages before instantiating the search engine service
+    algorithm_service.calculate_pagerank(file_reader.pages)
 
     # Instantiate search engine service with pages and word mapping
     search_engine_service = SearchEngineService(file_reader.pages, file_reader.word_to_id)
