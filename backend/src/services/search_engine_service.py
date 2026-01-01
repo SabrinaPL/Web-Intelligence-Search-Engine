@@ -40,15 +40,15 @@ class SearchEngineService:
             location_scores.append(loc_score)
         
         # Normalize scores
-        normalized_frequency = self.algorithm_service.normalize_scores(frequency_scores, False)
-        normalized_location = self.algorithm_service.normalize_scores(location_scores, True)
+        normalized_frequency = self.algorithm_service.normalize_scores(frequency_scores, small_is_better=False)
+        normalized_location = self.algorithm_service.normalize_scores(location_scores, small_is_better=True)
         
         # Generate result list
         results = []
 
         for i in range(len(self.pages)):
             page = self.pages[i]
-            
+             
             # Only include results where the word appears at least once
             if frequency_scores[i] > 0:
                 # Calculate sum of weighted scores
@@ -60,10 +60,10 @@ class SearchEngineService:
                 results.append({
                     'link': page.url,
                     'displayName': page_name,
-                    'score': weighted_score,
-                    'content': normalized_frequency[i],
-                    'location': normalized_location[i],
-                    'pageRank': page.page_rank
+                    'score': round(weighted_score, 2),
+                    'content': round(normalized_frequency[i], 2),
+                    'location': round(normalized_location[i], 2),
+                    # 'pageRank': page.page_rank
                 })
         
         # Sort result list with highest score first

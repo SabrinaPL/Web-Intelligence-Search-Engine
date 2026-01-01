@@ -10,9 +10,8 @@ from src.util.file_reader import FileReader
 
 app = Flask(__name__)
 configure_cors(app)
- 
+
 try:
-    # TODO: load and index search engine data at startup
     file_reader = FileReader()
     file_reader.read_files('src/data/Links/Games', 'src/data/Links/Programming', 'src/data/Words/Games', 'src/data/Words/Programming')
     

@@ -1,8 +1,8 @@
+# Algorithms based on the pseudocode from the lecture slides  
 class AlgorithmService:
     def __init__(self):
         print('Algo service instantiated')
-        
-    # Algorithm based on the pseudocode from the lecture slides    
+          
     def calculate_frequency_score(self, page, word_ids):
         score = 0
         
@@ -18,7 +18,7 @@ class AlgorithmService:
             
     # def get_word_distance_score()
     
-    # Algorithm based on the pseudocode from the lecture slides (lower scores = better)
+    # Lower scores = better
     def calculate_location_score(self, page, word_ids):
         score = 0
         
@@ -40,10 +40,8 @@ class AlgorithmService:
             if not found:
                 score += 100000
         
-        # Return the score
         return score
      
-    # Algorithm based on the pseudocode from the lecture slides
     # Normalizes scores to a range between 0 and 1        
     def normalize_scores(self, scores, small_is_better):
         normalized_scores = []
@@ -70,4 +68,13 @@ class AlgorithmService:
         
         return normalized_scores
     
-    # def calculate_pagerank()
+    def calculate_pagerank(self, max_iterations=20):
+    # Iterate over all pages for a number of iterations
+        for _ in range(max_iterations):
+            # Calculate pagerank values for all pages
+            ranks = [self.iterate_pr(page) for page in self.pages]
+        
+            # Set new pagerank values for all pages
+            for j in range(len(self.pages)):
+                self.pages[j].page_rank = ranks[j]
+        
