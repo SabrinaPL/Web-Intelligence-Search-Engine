@@ -3,6 +3,5 @@ class Page:
         self.url = url
         self.words = []
         self.word_positions = {}
-        self.links = set()
-        self.outgoing_links = set() # TODO: will be used later for inbound link calculation
+        self.links = set() # Set of URLs this page links to, used for PageRank calculation
         self.page_rank = 1.0 # Starting PageRank value
