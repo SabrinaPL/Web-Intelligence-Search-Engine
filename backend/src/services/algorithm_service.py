@@ -68,13 +68,30 @@ class AlgorithmService:
         
         return normalized_scores
     
-    def calculate_pagerank(self, max_iterations=20):
-    # Iterate over all pages for a number of iterations
+    # Calculate page rank value for a page
+    def iterate_pr(self, page, pages):
+        page_rank = 0
+        
+        # Iterate over all pages
+        for other_page in pages:
+            # Check if the other page links to this page
+            if page.url in other_page.outgoing_links:
+                # If it does, increase score
+                num_links = len(other_page.outgoing_links)
+                if num_links > 0:
+                    page_rank += other_page.page_rank / num_links
+        
+        # Calculate and return PR
+        page_rank = 0.85 * page_rank + 0.15
+
+        return page_rank
+    
+    def calculate_pagerank(self, pages, max_iterations=20):
+        # Iterate over all pages for a number of iterations
         for _ in range(max_iterations):
             # Calculate pagerank values for all pages
-            ranks = [self.iterate_pr(page) for page in self.pages]
+            ranks = [self.iterate_pr(page, pages) for page in pages]
         
             # Set new pagerank values for all pages
-            for j in range(len(self.pages)):
-                self.pages[j].page_rank = ranks[j]
-        
+            for j in range(len(pages)):
+                pages[j].page_rank = ranks[j]
