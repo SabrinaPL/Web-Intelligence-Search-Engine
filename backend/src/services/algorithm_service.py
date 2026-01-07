@@ -72,14 +72,14 @@ class AlgorithmService:
     def iterate_pr(self, page, pages):
         page_rank = 0
         
-        # Extract the path from the URL (e.g., '/wiki/Page_name' from full URL)
-        # This is needed because links are stored as paths, not full URLs
-        page_path = '/' + '/'.join(page.url.split('/')[3:]) if '/' in page.url else page.url
-        
         # Iterate over all pages
         for other_page in pages:
+            # Skip if the page is the same
+            if other_page.url == page.url:
+                continue
+            
             # Check if the other page links to this page
-            if page_path in other_page.links:
+            if page.url in other_page.links:
                 # If it does, increase score
                 num_links = len(other_page.links)
                 if num_links > 0:

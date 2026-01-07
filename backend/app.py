@@ -13,6 +13,7 @@ configure_cors(app)
 
 try:
     file_reader = FileReader()
+    # What if ther are thousands of articles and linsk?
     file_reader.read_files('src/data/Links/Games', 'src/data/Links/Programming', 'src/data/Words/Games', 'src/data/Words/Programming')
     
     # Instantiate and DI-inject necessary dependencies and search engine data into services

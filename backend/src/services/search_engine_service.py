@@ -5,7 +5,7 @@ class SearchEngineService:
         self.pages = pages or []
         self.word_to_id = word_to_id or {}
         self.algorithm_service = AlgorithmService()
-        print('Search engine service instantiated')
+        print(f'Search engine service instantiated - {len(self.pages)} pages loaded')
     
     def get_id_for_word(self, word):
         return self.word_to_id.get(word.lower())
@@ -42,8 +42,8 @@ class SearchEngineService:
             
             # Collect PageRank scores
             pagerank_scores.append(page.page_rank)
-        
-        # Normalize scores (normalize over ALL pages, not just search results)
+
+        # Normalize scores over ALL pages
         normalized_frequency = self.algorithm_service.normalize_scores(frequency_scores, small_is_better=False)
         normalized_location = self.algorithm_service.normalize_scores(location_scores, small_is_better=True)
         normalized_pagerank = self.algorithm_service.normalize_scores(pagerank_scores, small_is_better=False)
@@ -53,10 +53,7 @@ class SearchEngineService:
 
         for i in range(len(self.pages)):
             page = self.pages[i]
-            
-            # Print for debugging
-            print(f"Page: {page.url}, Freq Score: {frequency_scores[i]}, Loc Score: {location_scores[i]}, PageRank: {page.page_rank}")
-             
+    
             # Only include results where the word appears at least once
             if frequency_scores[i] > 0:
                 # Calculate sum of weighted scores (using normalized PageRank)
